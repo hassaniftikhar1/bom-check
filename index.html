@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BOM Check — Materials inventory review</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f3f5f2;color:#172920;font:16px system-ui,sans-serif} button,input,select{font:inherit} button,select{cursor:pointer} button{border:1px solid #bcc9c0;border-radius:8px;padding:.65rem .9rem;background:white;color:#172920;font-weight:650} button:hover{background:#e9f2ea} button:disabled{opacity:.45;cursor:default} :focus-visible{outline:3px solid #6da93d;outline-offset:3px} header{background:#112c23;color:white} .wrap{max-width:1280px;margin:auto;padding:0 clamp(16px,4vw,56px)} nav{display:flex;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid #ffffff30;font-weight:750} .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#cef47d;color:#112c23} .hero{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding:32px 0 40px} h1{font-size:clamp(2.1rem,5vw,4rem);letter-spacing:-.06em;margin:0;line-height:1.04} h2{margin:0;font-size:1.25rem;letter-spacing:-.025em} p{margin:.65rem 0;line-height:1.5} .hero p{color:#cae0d4} .primary{background:#cef47d;border-color:#cef47d} .actions{display:flex;gap:8px;flex-wrap:wrap} main{padding-bottom:40px!important} .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0} .card,.panel{background:#fff;border:1px solid #d7e0d9;border-radius:13px} .card{padding:16px} .card span,.muted{color:#4c6357} .card strong{display:block;font-size:clamp(1.45rem,3vw,2.25rem);letter-spacing:-.06em;margin-top:.35rem} .card small{display:block;color:#4c6357;margin-top:.25rem} .bar{height:5px;background:#e6ece7;border-radius:8px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#659440} .panel{margin:16px 0;overflow:hidden} .section{padding:16px 20px} .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px} .scroll{overflow:auto} table{width:100%;border-collapse:collapse;text-align:left;min-width:780px} th,td{padding:12px 16px;border-top:1px solid #e3e9e4;vertical-align:top} th{background:#edf2ee;font-size:.875rem;white-space:nowrap} td{font-size:.9rem} td:first-child,th:first-child{padding-left:20px} .chip{display:inline-block;border-radius:5px;padding:3px 7px;background:#edf5e8;color:#275332;font-size:.8rem;font-weight:650}.flag{background:#fff0d8;color:#744100}.dim{background:#edf0ee;color:#43554b} .detail{display:block;margin-top:5px;color:#4c6357;max-width:310px} select{padding:8px;border:1px solid #bcc9c0;border-radius:7px;background:#fff;color:#172920;max-width:100%} .mapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:14px} .mapping label{display:grid;gap:5px;font-size:.875rem} summary{cursor:pointer;font-weight:650} #notice{color:#744100} [hidden]{display:none!important} @media(max-width:680px){.metrics{grid-template-columns:repeat(2,1fr)}.hero{padding:24px 0}.section{padding:14px}.card{padding:12px}}
+
+:root{color-scheme:light;--bg:#f2f3f5;--surface:#fff;--ink:#1b2130;--muted:#525e70;--line:#d9dee7;--subtle:#f5f7fa;--accent:#2948bf;--accent-ink:#fff;--track:#e9edf4;--warn:#80530c;--warn-bg:#fff2d8;--ready:#205d46;--ready-bg:#e5f3eb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141821;--surface:#1c222d;--ink:#edf1fa;--muted:#aebbd0;--line:#354052;--subtle:#252e3d;--accent:#a9b9ff;--accent-ink:#141c43;--track:#364053;--warn:#ffcf7a;--warn-bg:#49361d;--ready:#9ce6bf;--ready-bg:#233d33}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141821;--surface:#1c222d;--ink:#edf1fa;--muted:#aebbd0;--line:#354052;--subtle:#252e3d;--accent:#a9b9ff;--accent-ink:#141c43;--track:#364053;--warn:#ffcf7a;--warn-bg:#49361d;--ready:#9ce6bf;--ready-bg:#233d33}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+header{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+nav{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.mark{background:var(--accent);color:var(--accent-ink);border-radius:5px;width:30px;height:30px;font-size:.95rem}
+.theme{margin-left:auto;font-size:.82rem;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.hero{padding:24px 0;align-items:center}
+h1{font-size:clamp(1.65rem,4vw,2.44rem);letter-spacing:-.045em}
+.hero p,.muted,.card span,.card small,.detail{color:var(--muted)}
+.hero p{margin:.42rem 0 0}
+button,select{background:var(--surface);color:var(--ink);border-color:var(--line);border-radius:5px;font-size:.875rem}
+button:hover{background:var(--subtle)} .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.primary:hover{background:var(--accent);filter:brightness(.91)}
+:focus-visible{outline-color:var(--accent)}
+.metrics{gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.card,.panel{background:var(--surface);border-color:var(--line);border-radius:8px}
+.card{border:0;border-radius:0;padding:14px 18px;min-width:0}
+.card+.card{border-left:1px solid var(--line)}
+.card span{font-size:.875rem}.card strong{font-size:1.72rem;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.card small{font-size:.78rem}
+.bar{height:3px;background:var(--track);margin-top:9px}.bar i{background:var(--accent)}
+.toolbar p{margin:.25rem 0 0;font-size:.875rem}
+th,td{border-color:var(--line);padding-top:10px;padding-bottom:10px}
+th{background:var(--subtle);color:var(--muted)}
+td:nth-child(n+3):nth-child(-n+5){font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--subtle)}
+.chip{background:var(--ready-bg);color:var(--ready)}
+.flag{background:var(--warn-bg);color:var(--warn)}
+.dim{background:var(--subtle);color:var(--muted)}
+#notice{color:var(--warn)}
+@media(max-width:680px){.card:nth-child(3){border-left:0}.card:nth-child(n+3){border-top:1px solid var(--line)}.card{padding:12px}.hero{gap:14px}}
+</style></head><body>
+<header><div class="wrap"><nav><span class="mark" aria-hidden="true">▤</span>BOM Check<label class="theme">Appearance <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav><div class="hero"><div><h1>Materials inventory review</h1><p>Check masses, material data, and recycled content before using your BOM.</p></div><div class="actions"><button class="primary" id="import">Import CSV</button><button id="sample">Load sample</button><input id="file" type="file" accept=".csv,text/csv" hidden></div></div></div></header>
+<main class="wrap"><p id="notice" role="alert" hidden></p><section class="metrics" id="metrics" aria-label="Inventory summary"></section>
+<details class="panel section" id="mapping-panel"><summary>Column mapping</summary><div class="mapping" id="mapping"></div></details>
+<section class="panel"><div class="section toolbar"><div><h2>Inventory review</h2><p class="muted" id="source"></p></div><div class="actions"><label><select id="filter" aria-label="Filter rows"><option value="all">All rows</option><option value="flagged">Flagged rows</option><option value="ready">Ready rows</option></select></label><button id="issues">Export issues</button><button class="primary" id="clean">Export inventory</button></div></div>
+<div class="scroll" tabindex="0" aria-label="Materials inventory table"><table><thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col">Quantity</th><th scope="col">Mass (kg)</th><th scope="col">Recycled</th><th scope="col">Review</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details class="panel section"><summary>Calculation rules and privacy</summary><p>Line mass is quantity × mass per item, converted to kilograms. Supported units are mg, g, kg, t, lb, and oz. Recycled content takes values from 0 to 100, with an optional percent sign.</p><p>When both part ID and parent ID are mapped, a row referenced as a parent is treated as an assembly and excluded from totals. Check that child rows use quantities for the full inventory. Duplicate IDs and unmatched parents require review.</p><p>Coverage is measured by mass among leaf rows with valid quantities and units. Exported inventory includes those rows and retains flags for incomplete data. Your CSV is processed in this browser.</p></details></main>
+<script>
+const find = id => document.getElementById(id);
+function setTheme(value){
+  document.documentElement.dataset.theme=value;
+  try{localStorage.setItem('bom-check-theme',value);}catch{}
+}
+const theme=find('theme');
+try{theme.value=localStorage.getItem('bom-check-theme')||'system';}catch{}
+if(!theme.value)theme.value='system';
+setTheme(theme.value);
+theme.onchange=()=>setTheme(theme.value);
+const fields = {
+  part:['part','partname','name','description'], id:['id','partid','itemid','partnumber'],
+  parent:['parent','parentid','parentpartid'], material:['material','materialname'],
+  quantity:['quantity','qty'], mass:['mass','massperitem','unitmass','weight'],
+  unit:['unit','massunit','weightunit'], recycled:['recycledcontent','recycled','recycledcontentpercent']
+};
+const sample = `Part ID,Parent ID,Part,Material,Quantity,Unit Mass,Mass Unit,Recycled Content
+A100,,Pump assembly,,1,3.11,kg,
+A101,A100,Motor housing,Cast aluminium,1,1.25,kg,65
+A102,A100,Drive shaft,Stainless steel,1,820,g,35
+A103,A100,Seal ring,EPDM,2,28,g,
+A104,A100,Mounting bracket,Carbon steel,2,410,g,25
+A105,A100,Fastener set,,4,36,g,20
+A106,A100,Nameplate,Aluminium,1,20,,55
+A107,A100,Terminal cover,Polyamide 6,1,24,g,0`;
+const factors = {mg:1e-6,g:.001,kg:1,t:1000,lb:.45359237,oz:.028349523125};
+let headers=[], data=[], mapping={}, source='', reviewed=[];
+function parseCSV(input){
+  const rows=[]; let row=[], value='', quoted=false, closed=false;
+  input=input.replace(/^\uFEFF/,'');
+  for(let i=0;i<input.length;i++){
+    const c=input[i];
+    if(quoted){
+      if(c==='"' && input[i+1]==='"'){value+='"'; i++;}
+      else if(c==='"'){quoted=false;closed=true;}
+      else value+=c;
+    } else if(c===',' || c==='\r' || c==='\n'){
+      row.push(value.trim()); value=''; closed=false;
+      if(c!==','){if(c==='\r' && input[i+1]==='\n')i++; if(row.some(Boolean))rows.push(row); row=[];}
+    } else if(c==='"' && !value && !closed){quoted=true;}
+    else if(closed || c==='"'){throw Error('CSV contains an unexpected character near a quoted field.');}
+    else value+=c;
+  }
+  if(quoted)throw Error('CSV contains an unclosed quoted field.');
+  row.push(value.trim()); if(row.some(Boolean))rows.push(row);
+  if(rows.length<2 || rows[0].length<2)throw Error('Use a comma-separated CSV with headers and at least one data row.');
+  if(rows.slice(1).some(record=>record.length!==rows[0].length))throw Error('Each CSV record must have the same number of fields as the header.');
+  return rows;
+}
+const normalized = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const number = s => /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(s) ? Number(s) : NaN;
+const label = {part:'Part name',id:'Part ID',parent:'Parent ID',material:'Material',quantity:'Quantity',mass:'Mass per item',unit:'Mass unit',recycled:'Recycled content'};
+function load(input,name){
+  [headers,...data]=parseCSV(input);
+  source=name; find('notice').hidden=true; find('filter').value='all';
+  mapping=Object.fromEntries(Object.entries(fields).map(([key,aliases])=>[key,headers.findIndex(h=>aliases.includes(normalized(h)))]));
+  find('mapping-panel').open=['quantity','mass','unit'].some(key=>mapping[key]<0);
+  find('mapping').replaceChildren(...Object.keys(fields).map(key=>{
+    const wrapper=document.createElement('label'), select=document.createElement('select');
+    wrapper.append(label[key],select);
+    select.add(new Option('Unmapped','-1'));
+    headers.forEach((header,index)=>select.add(new Option(header || 'Column '+(index+1),index)));
+    select.value=mapping[key];
+    select.onchange=()=>{mapping[key]=Number(select.value);render();};
+    return wrapper;
+  }));
+  render();
+}
+function review(){
+  const get=(row,key)=>row[mapping[key]] || '';
+  const hierarchy=mapping.id>=0 && mapping.parent>=0;
+  const ids=new Map(), parents=new Set();
+  for(const row of data){
+    const id=get(row,'id'), parent=get(row,'parent');
+    if(id)ids.set(id,(ids.get(id)||0)+1);
+    if(hierarchy && parent)parents.add(parent);
+  }
+  return data.map((row,index)=>{
+    const id=get(row,'id'), parent=get(row,'parent'), material=get(row,'material');
+    const part=get(row,'part') || id || 'Record '+(index+1);
+    const assembly=hierarchy && parents.has(id);
+    const qty=number(get(row,'quantity')), mass=number(get(row,'mass'));
+    const unit=get(row,'unit').toLowerCase();
+    const factor=Object.hasOwn(factors,unit)?factors[unit]:NaN;
+    const recycled=number(get(row,'recycled').replace(/%$/,'').trim());
+    const validRecycled=Number.isFinite(recycled) && recycled>=0 && recycled<=100;
+    const flags=[];
+    if(id && ids.get(id)>1)flags.push('Duplicate part ID');
+    if(hierarchy && parent && !ids.has(parent))flags.push('Parent ID not found');
+    if(hierarchy && id && id===parent)flags.push('Part references itself');
+    let kg=null;
+    if(!assembly){
+      if(!Number.isFinite(qty)||qty<=0)flags.push('Missing or invalid quantity');
+      if(!Number.isFinite(mass)||mass<=0)flags.push('Missing or invalid unit mass');
+      if(!Number.isFinite(factor))flags.push('Missing or unsupported mass unit');
+      const total=qty*mass*factor;
+      if(qty>0 && mass>0 && Number.isFinite(total) && total>0)kg=total;
+      else if(Number.isFinite(qty) && qty>0 && Number.isFinite(mass) && mass>0 && Number.isFinite(factor))flags.push('Line mass outside supported range');
+      if(!material)flags.push('Missing material');
+      if(!validRecycled)flags.push('Missing or invalid recycled content');
+    }
+    return {index,part,id,parent,material,qty,kg,assembly,recycled:validRecycled?recycled:null,flags};
+  });
+}
+const format = n => n.toLocaleString(undefined,{maximumSignificantDigits:5});
+function render(){
+  reviewed=review();
+  const valid=reviewed.filter(row=>row.kg!==null);
+  const mass=valid.reduce((sum,row)=>sum+row.kg,0);
+  const materialMass=valid.reduce((sum,row)=>sum+(row.material?row.kg:0),0);
+  const covered=valid.reduce((sum,row)=>sum+(row.recycled===null?0:row.kg),0);
+  const recycledMass=valid.reduce((sum,row)=>sum+(row.recycled===null?0:row.kg*(row.recycled/100)),0);
+  const flagged=reviewed.filter(row=>row.flags.length).length;
+  const pct=n=>mass?format(n/mass*100)+'%':'—';
+  find('metrics').replaceChildren(...[
+    ['Known line mass',format(mass)+' kg',valid.length+' of '+reviewed.filter(row=>!row.assembly).length+' leaf rows'],
+    ['Material coverage',pct(materialMass),'Known mass with a material name',mass?materialMass/mass:0],
+    ['Recycled-content coverage',pct(covered),format(recycledMass)+' kg documented recycled mass',mass?covered/mass:0],
+    ['Flagged rows',format(flagged),'Across '+reviewed.length+' imported records']
+  ].map(([title,value,detail,ratio])=>{
+    const card=document.createElement('div'); card.className='card';
+    for(const [tag,content] of [['span',title],['strong',value],['small',detail]]){
+      const node=document.createElement(tag);node.textContent=content;card.append(node);
+    }
+    if(ratio!==undefined){const bar=document.createElement('div'), fill=document.createElement('i');bar.className='bar';fill.style.width=ratio*100+'%';bar.append(fill);card.append(bar);}
+    return card;
+  }));
+  const mode=find('filter').value;
+  const rows=reviewed.filter(row=>mode==='all'||(mode==='flagged'?row.flags.length:!row.flags.length&&!row.assembly));
+  find('source').textContent=source+' · '+rows.length+' of '+reviewed.length+' rows';
+  const fragment=document.createDocumentFragment();
+  for(const row of rows){
+    const tr=document.createElement('tr');
+    [row.part,row.material||'—',Number.isFinite(row.qty)?format(row.qty):'—',row.kg===null?'—':format(row.kg),row.recycled===null?'—':format(row.recycled)+'%'].forEach(value=>{
+      const cell=tr.insertCell();cell.textContent=value;
+    });
+    const reviewCell=tr.insertCell(), chip=document.createElement('span');
+    chip.className='chip '+(row.flags.length?'flag':row.assembly?'dim':'');
+    chip.textContent=row.flags.length?'Needs review':row.assembly?'Assembly excluded':'Ready';
+    reviewCell.append(chip);
+    if(row.flags.length){const detail=document.createElement('span');detail.className='detail';detail.textContent=row.flags.join(' · ');reviewCell.append(detail);}
+    fragment.append(tr);
+  }
+  if(!rows.length){const tr=document.createElement('tr'),cell=tr.insertCell();cell.colSpan=6;cell.textContent='No rows match this filter.';fragment.append(tr);}
+  find('rows').replaceChildren(fragment);
+  find('issues').disabled=!flagged;find('clean').disabled=!valid.length;
+}
+function csvCell(value){
+  let content=String(value ?? '');
+  if(typeof value==='string' && /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(content))content="'"+content;
+  return '"'+content.replaceAll('"','""')+'"';
+}
+function download(name,records){
+  const csv=records.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const anchor=document.createElement('a');anchor.href=url;anchor.download=name;
+  document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+find('issues').onclick=()=>download('bom-issues.csv',[
+  ['Data record','Part ID','Part','Issues'],
+  ...reviewed.filter(row=>row.flags.length).map(row=>[row.index+1,row.id,row.part,row.flags.join(' | ')])
+]);
+find('clean').onclick=()=>download('bom-inventory.csv',[
+  ['Data record','Part ID','Parent ID','Part','Material','Quantity','Line mass kg','Recycled content percent','Issues'],
+  ...reviewed.filter(row=>row.kg!==null).map(row=>[row.index+1,row.id,row.parent,row.part,row.material,row.qty,row.kg,row.recycled,row.flags.join(' | ')])
+]);
+find('sample').onclick=()=>load(sample,'Sample pump assembly');
+find('filter').onchange=render;
+find('import').onclick=()=>find('file').click();
+find('file').onchange=async event=>{
+  const file=event.target.files[0]; if(!file)return;
+  try{load(await file.text(),file.name);}
+  catch(error){find('notice').textContent=error.message;find('notice').hidden=false;}
+  finally{event.target.value='';}
+};
+load(sample,'Sample pump assembly');
+</script></body></html>
