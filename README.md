@@ -1,5 +1,7 @@
 # BOM Check
 
+Built by [Hassan Iftikhar](https://hassaniftikhar1.github.io/).
+
 [Try BOM Check live](https://bom-check-materials.devotedbamboo.chatgpt.site)
 
 BOM Check reviews bills of materials for materials engineering, life cycle assessment, and circularity workflows. Import a CSV, map fields, review flagged rows, and export the normalized inventory or an issue report. All CSV processing happens in your browser.
